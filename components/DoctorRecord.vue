@@ -19,14 +19,12 @@ const saveDoctor = async (doctor) => {
 
 <template>
   <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-    <!-- Header -->
     <div class="bg-blue-500 text-white text-center py-4">
       <h1 class="text-xl font-semibold">Doctors List</h1>
     </div>
 
-    <!-- Responsive Table -->
     <div class="overflow-x-auto md:overflow-visible">
-      <table class="w-full min-w-[1000px] md:min-w-full"> <!-- ensures scroll on small screens -->
+      <table class="w-full min-w-[1000px] md:min-w-full"> 
         <thead class="bg-gray-50 border-b">
           <tr>
             <th class="px-3 py-1 text-left text-sm font-medium text-gray-700">First Name</th>
