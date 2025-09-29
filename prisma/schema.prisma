@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  PATIENT
+  ADMIN
+  DOCTOR
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum Availability {
+  AVAILABLE
+  UNAVAILABLE
+  ON_LEAVE
+}
+model user {
+  id       Int       @id @default(autoincrement())
+  email    String   @unique 
+  username String
+  password String
+  role     Role @default(PATIENT)
+
+
+
+   patients patients?
+   doctor  doctors?
+
+}
+
+
+model patients {
+  id            Int             @id @default(autoincrement())
+  firstName     String
+  lastName      String
+  contactNumber String  
+  address       String
+  gender        Gender
+  dOB           DateTime        @db.Date
+
+  userId Int    @unique
+  user   user   @relation(fields: [userId], references: [id])
+
+  appointments  appointments[]  
+  patientRecords patientRecord[] 
+  
+}
+
+model doctors {
+  id              Int             @id @default(autoincrement())
+  firstname       String
+  lastname        String
+  contactnumber   String  @unique
+  address         String
+  gender          Gender
+  dOB             DateTime        @db.Date
+  specialization  String
+  qualification   String
+  experienceyears Int
+  image String? 
+  availability    Availability    @default(AVAILABLE)
+
+
+  userId Int @unique
+  user user  @relation(fields: [userId]  , references: [id])
+  appointments    appointments[]  
+}
+
+model appointments {
+  id        Int      @id @default(autoincrement())
+  date      DateTime
+  time      String
+  status    String   @default("PENDING")
+  patientId Int
+  doctorId  Int
+  patient   patients @relation(fields: [patientId], references: [id])
+  doctor    doctors  @relation(fields: [doctorId], references: [id])
+}
+
+
+
+model patientRecord {
+  id           Int    @id @default(autoincrement())
+  diagnosis    String
+  prescription String
+  notes String?
+  visitDate DateTime @default(now())
+  patientId Int
+  patient patients @relation(fields: [patientId] , references: [id])
+}
